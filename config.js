@@ -2,7 +2,7 @@
 // Este archivo lo genera el script de construcción: para cambiar precios, avísale a Claude o edita aquí los números.
 window.CFG = {
  "brand": "Itzae Beach Club Bacalar",
- "whatsapp": "529831262702",
+ "whatsapp": "529831262701",
  "currency": "MXN",
  "address": "Av. Costera No. 423, Col. Magisterial, C.P. 77939, Bacalar, Q. Roo",
  "hoursEs": "Todos los días de 9:00 a 19:00 · Salidas de tours de 9:00 a 17:00",
