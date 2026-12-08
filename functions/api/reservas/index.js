@@ -1,6 +1,6 @@
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json" } });
 const clean = (v, n = 300) => String(v ?? "").trim().slice(0, n);
-export const authed = (req, env) => !!env.ADMIN_PASSWORD && req.headers.get("authorization") === "Bearer " + env.ADMIN_PASSWORD;
+export const authed = (req, env) => { const s = String(env.ADMIN_PASSWORD || "").trim(); const h = String(req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim(); return !!s && h === s; };
 
 export async function onRequestPost({ request, env }) {
   let b; try { b = await request.json(); } catch { return json({ error: "JSON inválido" }, 400); }
