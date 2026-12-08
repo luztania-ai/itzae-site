@@ -2,8 +2,8 @@
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{background:#fff;color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img,video{max-width:100%;display:block}a{color:inherit;text-decoration:none}
-.w{max-width:1680px;margin-left:auto;margin-right:auto;padding:0 clamp(14px,2.2vw,40px)}
-.s,h1,h2,h3,.logo,.pg b,.ok .fo,.pb h1{font-family:Syne,Montserrat,sans-serif}
+.w{max-width:1240px;margin-left:auto;margin-right:auto;padding:0 clamp(16px,3vw,32px)}.w.wide{max-width:1680px;padding:0 clamp(14px,2.2vw,40px)}
+.s,h1,h2,h3,.logo,.pg b,.ok .fo,.pb h1{font-family:Montserrat,sans-serif}
 .s{font-weight:800;letter-spacing:-.03em;line-height:1.08}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;font:700 15px Montserrat,sans-serif;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(11,37,48,.18)}
@@ -36,7 +36,7 @@ img,video{max-width:100%;display:block}a{color:inherit;text-decoration:none}
 /* sections */
 section{margin-top:clamp(72px,9vw,120px)}
 .eb{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
-.h2{font-size:clamp(30px,3.8vw,48px)}.sub{color:var(--mut);font-size:18px;max-width:640px;margin-top:14px}
+.h2{font-size:clamp(30px,4vw,50px)}.sub{color:var(--mut);font-size:18px;max-width:640px;margin-top:14px}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .chips{display:flex;gap:10px;flex-wrap:wrap}.chips button{border:1px solid #cfe0e5;background:#fff;border-radius:999px;padding:10px 20px;font:600 14px Montserrat,sans-serif;cursor:pointer;color:var(--ink)}
 .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -136,6 +136,7 @@ section{margin-top:clamp(72px,9vw,120px)}
 .fq2 .fq{margin-top:0;max-width:none}.fh{font:800 20px Montserrat,sans-serif;letter-spacing:-.02em;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--teal)}
 @media(max-width:900px){.pol,.fq2{grid-template-columns:1fr}}
 
-.cb h3,.pt b,.st h3,.bx h3,.lc h3,.fh,.tx h2{font-family:Syne,Montserrat,sans-serif}.fo,.logo small{font-family:Montserrat,sans-serif}
+.cb h3,.pt b,.st h3,.bx h3,.lc h3,.fh,.tx h2{font-family:Montserrat,sans-serif}.fo,.logo small{font-family:Montserrat,sans-serif}
 .gr{grid-template-columns:repeat(3,1fr)}
 @media(max-width:1000px){.gr{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.gr{grid-template-columns:1fr}}
+.pol{grid-template-columns:1fr!important}.pol .polh{max-width:640px}
