@@ -22,3 +22,9 @@ El binding de la base (D1 `itzae-reservas`) ya viene en `wrangler.toml`.
 
 ## Probar en local
 `npx wrangler pages dev . --d1=DB` (y define ADMIN_PASSWORD en un archivo `.dev.vars`).
+
+## Estructura (v2)
+- `/` (ES) y `/en/` (EN): página principal. `/experiencias/<slug>/` y `/en/experiences/<slug>/`: una página por experiencia (SEO).
+- `config.js`: precios de lista, WhatsApp, descuento web (`discountPct`: 10) y anticipo (`depositPct`: 20). El descuento se aplica en el motor de reservas y en los precios mostrados.
+- `sitemap.xml`, `robots.txt`, JSON-LD (negocio, servicios, FAQ, breadcrumbs) y hreflang ya incluidos.
+- `dashboard/` (app.itzaetoursbacalar.com): tablero de reservas. Lee el total/anticipo de la etiqueta `[TOTAL …|ANT …|DESC …%]` que el sitio añade al inicio de `notas`.
