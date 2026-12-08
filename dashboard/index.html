@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Reservas | Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;background:#f8fafc;color:#0f172a;padding:clamp(12px,3vw,32px)}
+.w{max-width:1200px;margin:0 auto}h1{font-size:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;font:600 14px Inter,sans-serif;cursor:pointer;background:#2b4bd8;color:#fff;display:inline-flex;align-items:center;text-decoration:none}.gh{background:#fff;color:#0f172a;border:1px solid #cbd5e1}.wa{background:#16a34a}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}.k{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px}.k b{display:block;font-size:28px}.k span{color:#64748b;font-size:13px}
+.fl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.fl input,.fl select{min-height:44px;border:1px solid #cbd5e1;border-radius:12px;padding:0 12px;font:400 15px Inter,sans-serif;background:#fff}
+.t{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:860px}
+th{text-align:left;color:#64748b;font-weight:500;padding:12px;border-bottom:1px solid #e2e8f0;white-space:nowrap}td{padding:12px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+.b{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.nueva{background:#fef3c7;color:#92400e}.contactada{background:#dbeafe;color:#1e40af}.confirmada{background:#dcfce7;color:#166534}.cancelada{background:#f1f5f9;color:#475569}
+td select,td textarea{border:1px solid #cbd5e1;border-radius:10px;padding:8px;font:400 13px Inter,sans-serif;width:100%}
+.lg{max-width:360px;margin:12vh auto;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:28px;display:grid;gap:14px}.lg input{min-height:48px;border:1px solid #cbd5e1;border-radius:12px;padding:0 12px;font-size:16px}
+.er{color:#b91c1c;font-size:14px;min-height:18px}.m{color:#64748b}
+</style></head><body><div class="w" id="app"></div>
+<script src="/config.js"></script>
+<script>
+const C=window.CFG,A=document.getElementById('app');let pw=sessionStorage.getItem('pw')||'',rows=[],F={q:'',estado:'',desde:''};
+const api=(p,o={})=>fetch(p,{...o,headers:{'content-type':'application/json',authorization:'Bearer '+pw}});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fd=d=>new Date(d+'T12:00').toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'});
+function login(err){A.innerHTML=`<form class="lg" id="lf"><h1>Reservas</h1><p class="m">${esc(C.brand)}</p><input type="password" id="pw" placeholder="Contraseña" aria-label="Contraseña" autocomplete="current-password"><div class="er" role="alert">${err||''}</div><button class="btn">Entrar</button></form>`;
+ document.getElementById('lf').onsubmit=async e=>{e.preventDefault();pw=document.getElementById('pw').value;sessionStorage.setItem('pw',pw);load()}}
+async function load(){try{const r=await api('/api/reservas');if(r.status===401){sessionStorage.removeItem('pw');return login('Contraseña incorrecta')}rows=(await r.json()).reservas||[];draw()}catch{login('No se pudo conectar')}}
+function draw(){const hoy=new Date().toISOString().slice(0,10);
+ const v=rows.filter(r=>(!F.estado||r.estado===F.estado)&&(!F.desde||r.fecha>=F.desde)&&(!F.q||(r.nombre+r.telefono+r.folio+r.servicio).toLowerCase().includes(F.q.toLowerCase())));
+ const n=s=>rows.filter(r=>r.estado===s).length;
+ A.innerHTML=`<div class="top"><h1>Reservas · ${esc(C.brand)}</h1><div><button class="btn gh" id="rf">Actualizar</button> <button class="btn gh" id="ex">Exportar CSV</button> <button class="btn gh" id="lo">Salir</button></div></div>
+ <div class="kp"><div class="k"><b>${n('nueva')}</b><span>Nuevas (por contactar)</span></div><div class="k"><b>${n('contactada')}</b><span>Contactadas</span></div><div class="k"><b>${n('confirmada')}</b><span>Confirmadas</span></div><div class="k"><b>${rows.filter(r=>r.fecha>=hoy&&r.estado==='confirmada').length}</b><span>Confirmadas próximas</span></div></div>
+ <div class="fl"><input id="q" placeholder="Buscar nombre, teléfono, folio" value="${esc(F.q)}" aria-label="Buscar"><select id="fe" aria-label="Estado"><option value="">Todos los estados</option>${['nueva','contactada','confirmada','cancelada'].map(s=>`<option ${F.estado===s?'selected':''}>${s}</option>`).join('')}</select><input type="date" id="fdesde" value="${F.desde}" aria-label="Desde fecha"></div>
+ <div class="t"><table><thead><tr><th>Folio</th><th>Fecha</th><th>Servicio</th><th>Pers.</th><th>Cliente</th><th>Estado</th><th>Notas internas</th><th></th></tr></thead><tbody>${v.map(r=>`<tr><td><b>${esc(r.folio)}</b><br><span class="m">${new Date(r.creado).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'})}</span></td><td>${fd(r.fecha)}<br><span class="m">${esc(r.horario)}</span></td><td>${esc(r.servicio)}${r.extras?`<br><span class="m">+ ${esc(r.extras)}</span>`:''}${r.notas?`<br><span class="m">“${esc(r.notas)}”</span>`:''}</td><td>${r.adultos}${r.ninos?' + '+r.ninos+' niños':''}</td><td>${esc(r.nombre)}<br><span class="m">${esc(r.telefono)}${r.email?'<br>'+esc(r.email):''}</span></td>
+ <td><span class="b ${r.estado}">${r.estado}</span><br><select data-id="${r.id}" data-k="estado" aria-label="Cambiar estado">${['nueva','contactada','confirmada','cancelada'].map(s=>`<option ${r.estado===s?'selected':''}>${s}</option>`).join('')}</select></td>
+ <td><textarea rows="2" data-id="${r.id}" data-k="notas_internas" aria-label="Notas internas">${esc(r.notas_internas)}</textarea></td>
+ <td><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${r.telefono.replace(/\D/g,'').replace(/^(\d{10})$/,'52$1')}?text=${encodeURIComponent('Hola '+r.nombre+', te escribimos de '+C.brand+' por tu pre-reserva '+r.folio+' ('+r.servicio+', '+fd(r.fecha)+').')}">WhatsApp</a></td></tr>`).join('')||'<tr><td colspan="8" class="m">Sin reservas.</td></tr>'}</tbody></table></div>`;
+ const $=i=>document.getElementById(i);
+ $('rf').onclick=load;$('lo').onclick=()=>{sessionStorage.removeItem('pw');pw='';login()};
+ $('q').oninput=e=>{F.q=e.target.value;draw();const q=$('q');q.focus();q.setSelectionRange(99,99)};$('fe').onchange=e=>{F.estado=e.target.value;draw()};$('fdesde').onchange=e=>{F.desde=e.target.value;draw()};
+ $('ex').onclick=()=>{const h=['folio','creado','servicio','fecha','horario','adultos','ninos','nombre','telefono','email','extras','notas','estado','notas_internas'];const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+  const b=new Blob(['﻿'+[h.join(','),...rows.map(r=>h.map(k=>q(r[k])).join(','))].join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='reservas.csv';a.click()};
+ A.querySelectorAll('[data-k]').forEach(el=>el.onchange=async()=>{const r=rows.find(x=>x.id==el.dataset.id);r[el.dataset.k]=el.value;await api('/api/reservas/'+r.id,{method:'PATCH',body:JSON.stringify({[el.dataset.k]:el.value})});if(el.dataset.k==='estado')draw()})}
+pw?load():login();
+</script></body></html>
