@@ -18,6 +18,9 @@ document.querySelectorAll('.chips button').forEach(function(b){b.onclick=functio
 /* ---------- vídeos: pausa los que no se ven ---------- */
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play&&v.play().catch(function(){})}else{v.pause&&v.pause()}})},{threshold:.15});document.querySelectorAll('video').forEach(function(v){io.observe(v)})}
 
+/* ---------- video del hero: elige calidad según pantalla/conexión ---------- */
+var hv=document.getElementById('hv');if(hv){var sd=window.innerWidth<700||(navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||'')));hv.src=sd?hv.dataset.sd:hv.dataset.hd;hv.load();var pl=hv.play();pl&&pl.catch&&pl.catch(function(){})}
+
 if(!BX)return;
 var S={step:1,servicio:BX.dataset.sv||'',fecha:'',opt:'',horario:C.horarios[0][L],adultos:2,ninos:0,nombre:'',telefono:'',email:'',extras:[],notas:'',err:'',folio:'',hp:''};
 if(S.servicio){S.step=2}
