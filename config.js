@@ -54,7 +54,7 @@ window.CFG = {
    "name": "Day Pass Plus",
    "nameEn": "Day Pass Plus",
    "type": "pp",
-   "img": "ham1",
+   "img": "hamaca2",
    "slug": "day-pass-plus-bacalar",
    "slugEn": "day-pass-plus",
    "price": 100
